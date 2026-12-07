@@ -35,3 +35,24 @@ nav.querySelectorAll("a").forEach((a) =>
 );
 
 document.getElementById("year").textContent = new Date().getFullYear();
+
+// Pantalla de carga: se muestra al menos 1,2 s y se oculta cuando la página termina de cargar (máx. 5 s).
+(() => {
+  const loader = document.getElementById("loader");
+  if (!loader) return;
+  const inicio = performance.now();
+  let hecho = false;
+  const ocultar = () => {
+    if (hecho) return;
+    hecho = true;
+    const espera = Math.max(0, 1200 - (performance.now() - inicio));
+    setTimeout(() => {
+      loader.classList.add("is-done");
+      document.body.classList.remove("is-loading");
+      setTimeout(() => loader.remove(), 700);
+    }, espera);
+  };
+  if (document.readyState === "complete") ocultar();
+  else window.addEventListener("load", ocultar);
+  setTimeout(ocultar, 5000);
+})();
