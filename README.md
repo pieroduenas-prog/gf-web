@@ -1,6 +1,6 @@
 # Global Funding · Sitio web
 
-Landing pública de Global Funding. Su objetivo es llevar al visitante a la
+Landing pública de Global Funding (gestora de inversiones: factoring y otras alternativas). Su objetivo es llevar al visitante a la
 [ficha de registro de clientes](https://pieroduenas-prog.github.io/gf-ficha-registro/).
 
 HTML, CSS y JavaScript estáticos, sin paso de compilación. Se publica con
