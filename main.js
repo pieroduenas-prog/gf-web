@@ -1,25 +1,64 @@
-// ===== Configuración: edita estos dos valores =====
+// ===== Configuración =====
 // Enlace a la ficha de registro de clientes.
 const URL_REGISTRO = "https://pieroduenas-prog.github.io/gf-ficha-registro/";
-// Número de WhatsApp con código de país, solo dígitos (ej. "51987654321").
-// Mientras esté vacío, los botones de WhatsApp llevan a la sección de contacto.
-const WHATSAPP = "";
-const WHATSAPP_MSG = "Hola, quisiera información para invertir con Global Funding.";
-// ==================================================
+// Clave del borrador que usa la ficha (mismo dominio, así que los datos pasan sin ir en la URL).
+const CLAVE_BORRADOR = "gf_ficha_borrador";
+// ===========================
 
-document.querySelectorAll("[data-registro]").forEach((a) => {
-  a.href = URL_REGISTRO;
-  a.rel = "noopener";
-});
+// Formulario de inicio: valida y lleva a la ficha con estos datos ya llenados.
+(() => {
+  const form = document.getElementById("registro");
+  if (!form) return;
+  const btn = form.querySelector("button[type=submit]");
+  const error = document.getElementById("registro-error");
+  const campo = (n) => form.elements[n];
 
-if (WHATSAPP) {
-  const wa = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(WHATSAPP_MSG)}`;
-  document.querySelectorAll("[data-whatsapp]").forEach((a) => {
-    a.href = wa;
-    a.target = "_blank";
-    a.rel = "noopener";
+  const validar = () => {
+    const tipo = campo("tipo_documento").value;
+    const num = campo("numero_documento").value.trim();
+    const cel = campo("celular").value.replace(/[\s-]/g, "");
+    const mail = campo("email").value.trim();
+    const errores = [];
+    if (tipo === "DNI" ? !/^\d{8}$/.test(num) : num.length < 6) errores.push(["numero_documento", tipo === "DNI" ? "El DNI tiene 8 dígitos." : "Revisa el número de documento."]);
+    if (!/^\+?\d{9,15}$/.test(cel)) errores.push(["celular", "Ingresa un celular válido (9 dígitos)."]);
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) errores.push(["email", "Ingresa un correo válido."]);
+    return errores;
+  };
+  const completo = () =>
+    ["numero_documento", "celular", "email"].every((n) => campo(n).value.trim()) &&
+    campo("acepta_terminos").checked && campo("acepta_registro").checked;
+
+  form.addEventListener("input", () => {
+    btn.disabled = !completo();
+    error.hidden = true;
+    form.querySelectorAll("[aria-invalid]").forEach((el) => el.removeAttribute("aria-invalid"));
   });
-}
+  form.addEventListener("change", () => { btn.disabled = !completo(); });
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    if (!completo()) return;
+    const errores = validar();
+    if (errores.length) {
+      errores.forEach(([n]) => campo(n).setAttribute("aria-invalid", "true"));
+      error.textContent = errores.map(([, m]) => m).join(" ");
+      error.hidden = false;
+      campo(errores[0][0]).focus();
+      return;
+    }
+    try {
+      const previo = JSON.parse(localStorage.getItem(CLAVE_BORRADOR) || "null") || {};
+      localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({
+        ...previo,
+        tipo_documento: campo("tipo_documento").value,
+        numero_documento: campo("numero_documento").value.trim(),
+        celular: campo("celular").value.trim(),
+        email: campo("email").value.trim(),
+      }));
+    } catch { /* sin almacenamiento: la ficha se abre vacía */ }
+    window.location.href = URL_REGISTRO;
+  });
+})();
 
 const burger = document.getElementById("burger");
 const nav = document.getElementById("nav");
