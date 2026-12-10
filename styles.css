@@ -237,3 +237,7 @@ body.is-loading { overflow: hidden; }
 
 @media (max-width: 980px) { .group { grid-template-columns: 1fr; } .figures { grid-template-columns: repeat(3, 1fr); } }
 @media (max-width: 600px) { .figures { grid-template-columns: repeat(2, 1fr); } }
+.steps--3 { grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
+.steps a { color: var(--azul-2); font-weight: 700; }
+.lead-form__note { margin: 4px 0 0; font-size: .92rem; color: var(--gris-medio); }
+@media (max-width: 980px) { .steps--3 { grid-template-columns: 1fr; } }

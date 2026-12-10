@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=7">
+  <link rel="stylesheet" href="./styles.css?v=8">
 </head>
 <body class="is-loading">
 
@@ -28,10 +28,10 @@
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#nosotros">Nosotros</a>
       <a href="#como-funciona">Cómo funciona</a>
-      <a href="#respaldo">Respaldo</a>
+      <a href="#seguridad">Gestión del riesgo</a>
       <a href="#preguntas">Preguntas</a>
       <a href="#contacto">Contacto</a>
-      <a class="btn btn--primary nav__cta" data-registro href="#">Inscríbete como cliente</a>
+      <a class="btn btn--primary nav__cta" href="#cita">Agenda una cita</a>
     </nav>
     <button class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav"><span></span><span></span><span></span></button>
   </div>
@@ -44,15 +44,8 @@
     <div class="wrap hero__in">
       <div class="hero__text">
         <p class="eyebrow">Gestora de fondos de inversión privados · Grupo Global</p>
-        <h1>Inversiones respaldadas en activos financieros reales</h1>
-        <p class="lead">Global Funding es la gestora de fondos de inversión privados del Grupo Global, con 10 años impulsando a empresas y emprendedores del Perú. Conoce nuestras alternativas en una cita informativa con un asesor.</p>
-        <ul class="hero__points">
-          <li>Respaldo en activos financieros reales</li>
-          <li>Comité de inversiones y coinversión del Grupo Global</li>
-          <li>Asesor personal y reportes trimestrales</li>
-        </ul>
-        <a class="btn btn--primary btn--lg hero__cta" data-registro href="#">Inscríbete como cliente</a>
-        <p class="hero__min">Inversión mínima: <strong>S/ 35,000</strong> o <strong>US$ 10,000</strong></p>
+        <h1>Fondos de inversión privados respaldados en activos financieros reales</h1>
+        <p class="lead">Global Funding es la gestora de fondos de inversión privados del Grupo Global. Si deseas conocernos, solicita una cita informativa y un asesor te contactará.</p>
       </div>
       <form class="lead-form" id="cita" novalidate>
         <h2 class="lead-form__title">Agenda una cita informativa</h2>
@@ -99,72 +92,49 @@
         <div class="lead-form__icon" aria-hidden="true">✓</div>
         <h2 class="lead-form__title">¡Gracias! Recibimos tus datos</h2>
         <p class="lead-form__sub">Un asesor de Global Funding te contactará pronto para agendar tu cita informativa.</p>
-        <a class="btn btn--ghost btn--lg lead-form__btn" data-registro href="#">Inscribirme como cliente</a>
+        <p class="lead-form__note">Si luego de la cita decides invertir, tu asesor te enviará el enlace a la ficha de registro.</p>
       </div>
     </div>
   </section>
 
-  <!-- GRUPO GLOBAL -->
+  <!-- QUIÉNES SOMOS -->
   <section class="section" id="nosotros">
-    <div class="wrap">
-      <p class="eyebrow center">Quiénes somos</p>
-      <h2 class="center">Somos parte del Grupo Global</h2>
-      <p class="center intro">Un ecosistema fintech con 10 años invirtiendo en el crecimiento de empresas y emprendedores del Perú.</p>
-      <div class="group">
-        <article class="group__item">
-          <h3>Global Factoring</h3>
-          <p>Adelanta el cobro de facturas registradas en CAVALI, con un modelo de riesgo que evalúa a cada proveedor y pagador.</p>
-        </article>
-        <article class="group__item">
-          <h3>Global Go</h3>
-          <p>Financia la moto de trabajo de emprendedores con préstamos garantizados e inscritos en Registros Públicos.</p>
-        </article>
-        <article class="group__item group__item--main">
-          <h3>Global Funding</h3>
-          <p>Gestora de fondos de inversión privados. Administra el capital de inversionistas en fondos respaldados por activos financieros reales, con un equipo especializado.</p>
-        </article>
+    <div class="wrap narrow-left">
+      <div>
+        <p class="eyebrow">Quiénes somos</p>
+        <h2>Una gestora de fondos de inversión privados</h2>
+        <p>Global Funding forma parte del <strong>Grupo Global</strong>, un ecosistema fintech con 10 años impulsando a empresas y emprendedores del Perú, junto con Global Factoring y Global Go.</p>
+        <p>Administramos el capital de nuestros inversionistas en fondos de inversión privados respaldados por activos financieros reales, con un equipo especializado.</p>
       </div>
-      <ul class="figures">
-        <li><strong>10 años</strong><span>de trayectoria del grupo</span></li>
-        <li><strong>3</strong><span>empresas fintech</span></li>
-        <li><strong>+250</strong><span>colaboradores</span></li>
-        <li><strong>+25,000</strong><span>clientes activos</span></li>
-        <li><strong>+US$ 100 MM</strong><span>en cartera administrada</span></li>
-      </ul>
-      <p class="figures__note">Cifras del Grupo Global a diciembre de 2026.</p>
     </div>
   </section>
 
-  <!-- FUNDADORES Y RESPALDO -->
-  <section class="section section--alt" id="respaldo">
-    <div class="wrap split">
-      <div>
-        <p class="eyebrow">Trayectoria</p>
-        <h2>Un equipo con trayectoria en el sector financiero</h2>
-        <div class="founders">
-          <article class="founder">
-            <div class="avatar">FZ</div>
-            <div><h3>Francisco Zurek</h3><p class="founder__role">Cofundador y CEO del Grupo Global</p><p>Más de 25 años de experiencia en el sector financiero e inmobiliario en el Perú.</p></div>
-          </article>
-          <article class="founder">
-            <div class="avatar">AR</div>
-            <div><h3>Alan Rotter</h3><p class="founder__role">Cofundador</p><p>Más de 35 años en el sector financiero. Director de AV Securities y fundador de la casa de bolsa Activalores.</p></div>
-          </article>
-        </div>
-      </div>
-      <div>
-        <p class="eyebrow">Respaldo institucional</p>
-        <h2>Fondos internacionales confían en el grupo</h2>
-        <p>Fondos e instituciones internacionales financian a las empresas del Grupo Global tras evaluar su operación y sus resultados, y revisan periódicamente sus activos y resultados.</p>
-        <ul class="partners">
-          <li>LarrainVial <small>Chile</small></li>
-          <li>Ameris <small>Chile</small></li>
-          <li>Lendable <small>Reino Unido</small></li>
-          <li>AV Securities <small>Panamá</small></li>
-          <li>Cordada <small>Chile</small></li>
-          <li>Advance Global Capital <small>Reino Unido</small></li>
-          <li>ALMA <small>Estados Unidos</small></li>
-        </ul>
+  <!-- BENEFICIOS -->
+  <section class="section section--alt">
+    <div class="wrap">
+      <p class="eyebrow center">Beneficios</p>
+      <h2 class="center">Para nuestros inversionistas</h2>
+      <div class="cards">
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <h3>Plataforma en línea</h3>
+          <p>Consulta el estado de tu inversión, tus pagos y tus reportes cuando lo necesites.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+          <h3>Asesor personal</h3>
+          <p>Te acompaña desde la primera conversación hasta cada vencimiento.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 14v3M12 10v7M16 7v10"/></svg></div>
+          <h3>Reportes trimestrales</h3>
+          <p>Información clara sobre tu inversión y la evolución de la cartera.</p>
+        </article>
+        <article class="card">
+          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5"/></svg></div>
+          <h3>Eventos presenciales</h3>
+          <p>Encuentros con el equipo del Grupo Global y charlas de especialistas.</p>
+        </article>
       </div>
     </div>
   </section>
@@ -173,12 +143,12 @@
   <section class="section" id="como-funciona">
     <div class="wrap">
       <p class="eyebrow center">Cómo funciona</p>
-      <h2 class="center">¿Cómo me convierto en inversionista?</h2>
-      <ol class="steps">
-        <li><span class="steps__n">1</span><h3>Cita informativa</h3><p>Déjanos tus datos y un asesor te presenta las alternativas vigentes y resuelve tus dudas.</p></li>
-        <li><span class="steps__n">2</span><h3>Registro</h3><p>Completa tu ficha de registro, de forma digital o presencial.</p></li>
-        <li><span class="steps__n">3</span><h3>Firma</h3><p>Firma tu orden de compra, de forma digital o presencial.</p></li>
-        <li><span class="steps__n">4</span><h3>Depósito</h3><p>Transfiere a la cuenta del fondo y recibe la confirmación de tu inversión.</p></li>
+      <h2 class="center">El proceso, en 3 pasos</h2>
+      <p class="center intro">Después de tu cita informativa, si decides invertir:</p>
+      <ol class="steps steps--3">
+        <li><span class="steps__n">1</span><h3>Registro</h3><p>Completa tu <a data-registro href="#">ficha de registro</a>, de forma digital o presencial.</p></li>
+        <li><span class="steps__n">2</span><h3>Firma</h3><p>Firma tu orden de compra, de forma digital o presencial.</p></li>
+        <li><span class="steps__n">3</span><h3>Depósito</h3><p>Transfiere a la cuenta del fondo y recibe la confirmación de tu inversión.</p></li>
       </ol>
       <p class="center steps__after">Al vencimiento, tú decides: retirar tu inversión o reinvertirla.</p>
       <div class="center"><a class="btn btn--primary btn--lg" href="#cita">Agenda una cita informativa</a></div>
@@ -189,47 +159,16 @@
   <section class="section section--dark" id="seguridad">
     <div class="wrap split">
       <div>
-        <p class="eyebrow eyebrow--light">Estructura y gobierno</p>
+        <p class="eyebrow eyebrow--light">Gestión del riesgo</p>
         <h2>Cómo cuidamos tu inversión</h2>
-        <p>Los fondos que administramos invierten en activos financieros reales, como facturas negociables registradas en CAVALI, préstamos con garantía inscrita en Registros Públicos (SUNARP) y bonos corporativos.</p>
+        <p>Los fondos que administramos invierten en activos financieros reales. Cada inversión pasa por un proceso de evaluación y seguimiento.</p>
       </div>
       <ul class="checks">
-        <li><b>Comité de inversiones.</b> Evalúa y aprueba cada inversión, fija los límites de riesgo y concentración, y monitorea la cartera.</li>
-        <li><b>Coinversión del Grupo Global.</b> El grupo invierte en el fondo como mínimo el 5 % de lo aportado por los inversionistas.</li>
-        <li><b>Representante de obligacionistas.</b> Protege los intereses de los inversionistas y vigila que el fondo cumpla las condiciones de la emisión.</li>
-        <li><b>Registro y custodia en CAVALI.</b> Tu título valor queda registrado y custodiado en CAVALI, y puedes consultarlo en su plataforma con tu propio usuario.</li>
-        <li><b>Rendición de cuentas.</b> La gestora administra el fondo, te informa y te rinde cuentas de forma periódica.</li>
+        <li><b>Comité de inversiones.</b> Evalúa y aprueba cada inversión, fija límites de riesgo y concentración, y monitorea la cartera.</li>
+        <li><b>Coinversión del Grupo Global.</b> El grupo invierte junto a sus inversionistas en los fondos que administra.</li>
+        <li><b>Rendición de cuentas.</b> Te informamos de forma periódica sobre tu inversión y la cartera.</li>
+        <li><b>Conocimiento del cliente.</b> Identificamos a cada inversionista conforme a las normas de prevención del lavado de activos; por eso la ficha de registro es completa.</li>
       </ul>
-    </div>
-  </section>
-
-  <!-- BENEFICIOS -->
-  <section class="section section--alt">
-    <div class="wrap">
-      <p class="eyebrow center">Beneficios</p>
-      <h2 class="center">Lo que recibes como inversionista</h2>
-      <div class="cards">
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
-          <h3>Plataforma para inversionistas</h3>
-          <p>Consulta en línea el estado de tu inversión, tus pagos y tus reportes cuando lo necesites.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg></div>
-          <h3>Asesor personal</h3>
-          <p>Un asesor te acompaña desde la primera conversación hasta cada vencimiento.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 14v3M12 10v7M16 7v10"/></svg></div>
-          <h3>Reportes trimestrales</h3>
-          <p>Información clara sobre tu inversión y la evolución de la cartera, cada trimestre.</p>
-        </article>
-        <article class="card">
-          <div class="icon"><svg viewBox="0 0 24 24"><circle cx="8" cy="9" r="3"/><circle cx="16" cy="9" r="3"/><path d="M2 20c0-3 3-5 6-5s6 2 6 5M14 15.5c.6-.3 1.3-.5 2-.5 3 0 6 2 6 5"/></svg></div>
-          <h3>Eventos presenciales</h3>
-          <p>Encuentros con el equipo del Grupo Global, charlas de especialistas y networking con otros inversionistas.</p>
-        </article>
-      </div>
     </div>
   </section>
 
@@ -241,8 +180,8 @@
       <div class="faq">
         <details><summary>¿Global Funding está supervisada por la SMV?</summary><p>No. Global Funding S.A.C. es una sociedad gestora de fondos de inversión exclusivamente privados. No es una entidad licenciada ni supervisada por la Superintendencia del Mercado de Valores (SMV), y los fondos que administra no son supervisados por la SMV y se colocan exclusivamente por oferta privada.</p></details>
         <details><summary>¿Qué es un fondo de inversión privado?</summary><p>Es un patrimonio autónomo formado por los aportes de personas naturales o jurídicas. La sociedad gestora invierte esos recursos según las políticas del fondo y rinde cuentas a sus inversionistas.</p></details>
-        <details><summary>¿En qué activos invierten los fondos?</summary><p>En activos financieros reales, como facturas negociables registradas en CAVALI, préstamos con garantía inscrita en Registros Públicos y bonos corporativos. Las condiciones de cada alternativa vigente se explican en la cita informativa.</p></details>
-        <details><summary>¿Cuál es el monto mínimo para invertir?</summary><p>El monto mínimo es de S/ 35,000 si inviertes en soles o US$ 10,000 si inviertes en dólares.</p></details>
+        <details><summary>¿En qué activos invierten los fondos?</summary><p>En activos financieros reales. El detalle de cada fondo se entrega únicamente a quien lo solicita, en la cita informativa.</p></details>
+        <details><summary>¿Cuál es el monto mínimo para invertir?</summary><p>Los montos mínimos y las demás condiciones de cada fondo se informan de forma personal en la cita informativa.</p></details>
         <details><summary>¿Qué riesgos tiene invertir?</summary><p>Toda inversión tiene riesgos y el capital no está garantizado. El principal riesgo es que una empresa se atrase o no pague lo que debe. El comité de inversiones lo mitiga evaluando cada inversión, diversificando y fijando límites de riesgo y concentración.</p></details>
         <details><summary>¿Qué pasa al vencimiento de mi inversión?</summary><p>Tú decides si retiras tu inversión o la reinviertes. Tu asesor te acompaña en esa decisión.</p></details>
         <details><summary>¿Por qué la ficha pide información tributaria?</summary><p>Por normativa peruana debemos identificar a cada cliente y a sus beneficiarios finales, e informar a la SUNAT la residencia fiscal de clientes que tributan en otros países (estándar CRS). Tus datos se tratan conforme a la Ley N.°&nbsp;29733 de Protección de Datos Personales.</p></details>
@@ -254,8 +193,8 @@
   <section class="cta">
     <div class="wrap cta__in">
       <div>
-        <h2>Conversemos sobre tus objetivos</h2>
-        <p>Agenda una cita informativa y un asesor de Global Funding te presentará las alternativas vigentes.</p>
+        <h2>¿Tienes preguntas?</h2>
+        <p>Solicita una cita informativa y un asesor de Global Funding resolverá tus consultas.</p>
       </div>
       <a class="btn btn--light btn--lg" href="#cita">Agenda una cita informativa</a>
     </div>
@@ -285,12 +224,13 @@
       <a href="#nosotros">Nosotros</a>
       <a href="#como-funciona">Cómo funciona</a>
       <a href="#preguntas">Preguntas</a>
-      <a data-registro href="#">Inscríbete</a>
+      <a href="#cita">Agenda una cita</a>
+      <a data-registro href="#">Ficha de registro</a>
     </nav>
   </div>
   <div class="wrap footer__legal">
     <p><strong>Aviso importante.</strong> GLOBAL FUNDING S.A.C. es una Sociedad Gestora de Fondos de Inversión exclusivamente privados. No es una entidad licenciada ni supervisada por la Superintendencia del Mercado de Valores (SMV). Los fondos que administra no son supervisados por la SMV y se colocan exclusivamente por oferta privada.</p>
-    <p>La información de este sitio es institucional y meramente informativa. No constituye una oferta ni una invitación a ofertar valores, ni una recomendación de inversión. Las condiciones de cada alternativa se entregan solo a quien las solicita. Toda inversión implica riesgos.</p>
+    <p>La información de este sitio es institucional y meramente informativa. No constituye oferta pública ni invitación a ofertar valores mobiliarios en los términos de la Ley del Mercado de Valores, ni una recomendación de inversión. La información sobre los fondos se entrega únicamente a quien la solicita de forma específica y está dirigida exclusivamente a esa persona. Toda inversión implica riesgos; el capital no está garantizado y los resultados pasados no garantizan resultados futuros.</p>
     <p>GLOBAL FUNDING S.A.C. · RUC <span class="ph">[20XXXXXXXXX]</span> · Calle Antequera 777, piso 6, San Isidro, Lima, Perú</p>
     <p class="footer__links"><a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/privacidad" target="_blank" rel="noopener">Política de privacidad</a> · <a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/terminos" target="_blank" rel="noopener">Términos y condiciones</a> · <a href="./declaracion.html">Declaración de conocimiento</a> · <a href="#" class="ph">[Libro de reclamaciones]</a></p>
     <p>© <span id="year">2026</span> Global Funding · Grupo Global</p>
@@ -298,7 +238,7 @@
 </footer>
 
 
-<script src="./config.js?v=7"></script>
-<script src="./main.js?v=7"></script>
+<script src="./config.js?v=8"></script>
+<script src="./main.js?v=8"></script>
 </body>
 </html>
