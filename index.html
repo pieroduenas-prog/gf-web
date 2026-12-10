@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=8">
+  <link rel="stylesheet" href="./styles.css?v=9">
 </head>
 <body class="is-loading">
 
@@ -69,14 +69,16 @@
             <input name="numero_documento" inputmode="numeric" autocomplete="off" placeholder="Ingresar número" required>
           </label>
         </div>
-        <label class="field">
-          <span>Celular <b>*</b></span>
-          <input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ingresar celular" required>
-        </label>
-        <label class="field">
-          <span>Correo electrónico <b>*</b></span>
-          <input name="email" type="email" autocomplete="email" placeholder="Ingresar correo" required>
-        </label>
+        <div class="lead-form__row">
+          <label class="field">
+            <span>Celular <b>*</b></span>
+            <input name="celular" type="tel" inputmode="tel" autocomplete="tel" placeholder="Ingresar celular" required>
+          </label>
+          <label class="field">
+            <span>Correo electrónico <b>*</b></span>
+            <input name="email" type="email" autocomplete="email" placeholder="Ingresar correo" required>
+          </label>
+        </div>
         <label class="check">
           <input type="checkbox" name="acepta_terminos" required>
           <span>Acepto los <a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/terminos" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>.</span>
@@ -99,12 +101,22 @@
 
   <!-- QUIÉNES SOMOS -->
   <section class="section" id="nosotros">
-    <div class="wrap narrow-left">
+    <div class="wrap split split--center">
       <div>
         <p class="eyebrow">Quiénes somos</p>
         <h2>Una gestora de fondos de inversión privados</h2>
         <p>Global Funding forma parte del <strong>Grupo Global</strong>, un ecosistema fintech con 10 años impulsando a empresas y emprendedores del Perú, junto con Global Factoring y Global Go.</p>
         <p>Administramos el capital de nuestros inversionistas en fondos de inversión privados respaldados por activos financieros reales, con un equipo especializado.</p>
+      </div>
+      <div class="eco" aria-label="Empresas del Grupo Global">
+        <div class="eco__top"><img src="./assets/logo-negativo.svg" alt="" width="120" height="52"><span>Grupo Global</span></div>
+        <div class="eco__lines" aria-hidden="true"><i></i><i></i><i></i></div>
+        <ul class="eco__items">
+          <li><strong>Global Factoring</strong><span>Adelanto de facturas</span></li>
+          <li><strong>Global Go</strong><span>Financiamiento a emprendedores</span></li>
+          <li class="is-main"><strong>Global Funding</strong><span>Gestora de fondos privados</span></li>
+        </ul>
+        <p class="eco__foot">Un ecosistema fintech con 10 años en el Perú</p>
       </div>
     </div>
   </section>
@@ -146,9 +158,9 @@
       <h2 class="center">El proceso, en 3 pasos</h2>
       <p class="center intro">Después de tu cita informativa, si decides invertir:</p>
       <ol class="steps steps--3">
-        <li><span class="steps__n">1</span><h3>Registro</h3><p>Completa tu <a data-registro href="#">ficha de registro</a>, de forma digital o presencial.</p></li>
-        <li><span class="steps__n">2</span><h3>Firma</h3><p>Firma tu orden de compra, de forma digital o presencial.</p></li>
-        <li><span class="steps__n">3</span><h3>Depósito</h3><p>Transfiere a la cuenta del fondo y recibe la confirmación de tu inversión.</p></li>
+        <li><span class="steps__n">1</span><div><h3>Registro</h3><p>Completa tu <a data-registro href="#">ficha de registro</a>, de forma digital o presencial.</p></div></li>
+        <li><span class="steps__n">2</span><div><h3>Firma</h3><p>Firma tu orden de compra, de forma digital o presencial.</p></div></li>
+        <li><span class="steps__n">3</span><div><h3>Depósito</h3><p>Transfiere a la cuenta del fondo y recibe la confirmación de tu inversión.</p></div></li>
       </ol>
       <p class="center steps__after">Al vencimiento, tú decides: retirar tu inversión o reinvertirla.</p>
       <div class="center"><a class="btn btn--primary btn--lg" href="#cita">Agenda una cita informativa</a></div>
@@ -238,7 +250,7 @@
 </footer>
 
 
-<script src="./config.js?v=8"></script>
-<script src="./main.js?v=8"></script>
+<script src="./config.js?v=9"></script>
+<script src="./main.js?v=9"></script>
 </body>
 </html>
