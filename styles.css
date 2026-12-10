@@ -280,3 +280,12 @@ body.is-loading { overflow: hidden; }
 .steps--3 h3 { margin: 8px 0 4px; }
 
 .footer__legal p:not(.footer__links) { text-align: justify; }
+
+/* v10: contacto unido a la banda azul */
+.cta { padding: 72px 0; }
+.cta .contact p { max-width: 34em; }
+.cta__btn { margin-top: 20px; }
+.contact__list--dark { border-color: rgba(255,255,255,.18); background: rgba(255,255,255,.06); }
+.contact__list--dark li { border-color: rgba(255,255,255,.14); }
+.contact__list--dark li > span:first-child { color: #fff; }
+.contact__list--dark a, .contact__list--dark span { color: #DCE6F0; }
