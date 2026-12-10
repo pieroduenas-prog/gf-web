@@ -14,7 +14,7 @@ create table if not exists public.prospectos (
   celular text not null,
   email text not null,
   acepta_terminos boolean not null,
-  acepta_contacto boolean not null,
+  acepta_declaracion boolean not null,  -- Declaración de conocimiento (declaracion.html)
   origen text not null default 'web',
   estado text not null default 'nuevo'
     check (estado in ('nuevo', 'contactado', 'cita_agendada', 'inscrito', 'descartado')),
@@ -28,7 +28,7 @@ alter table public.prospectos enable row level security;
 drop policy if exists "web_registra_prospecto" on public.prospectos;
 create policy "web_registra_prospecto" on public.prospectos
   for insert to anon
-  with check (estado = 'nuevo' and origen = 'web' and acepta_terminos and acepta_contacto);
+  with check (estado = 'nuevo' and origen = 'web' and acepta_terminos and acepta_declaracion);
 
 -- El personal autorizado ve y gestiona los prospectos.
 drop policy if exists "staff_prospectos" on public.prospectos;

@@ -33,7 +33,7 @@ document.querySelectorAll("[data-registro]").forEach((a) => {
   };
   const completo = () =>
     ["nombre", "numero_documento", "celular", "email"].every((n) => campo(n).value.trim()) &&
-    campo("acepta_terminos").checked && campo("acepta_contacto").checked;
+    campo("acepta_terminos").checked && campo("acepta_declaracion").checked;
   const mostrarError = (msg) => { error.textContent = msg; error.hidden = false; };
 
   form.addEventListener("input", () => {
@@ -60,7 +60,7 @@ document.querySelectorAll("[data-registro]").forEach((a) => {
       celular: campo("celular").value.trim(),
       email: campo("email").value.trim(),
       acepta_terminos: true,
-      acepta_contacto: true,
+      acepta_declaracion: true,
       origen: "web",
       estado: "nuevo",
     };
@@ -85,6 +85,17 @@ document.querySelectorAll("[data-registro]").forEach((a) => {
         body: JSON.stringify(prospecto),
       });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      // Autorización 4 de la declaración: estos datos no sensibles prellenan la ficha (mismo dominio).
+      try {
+        const previo = JSON.parse(localStorage.getItem("gf_ficha_borrador") || "null") || {};
+        localStorage.setItem("gf_ficha_borrador", JSON.stringify({
+          ...previo,
+          tipo_documento: prospecto.tipo_documento,
+          numero_documento: prospecto.numero_documento,
+          celular: prospecto.celular,
+          email: prospecto.email,
+        }));
+      } catch { /* sin almacenamiento */ }
       form.hidden = true;
       ok.hidden = false;
       ok.focus();
