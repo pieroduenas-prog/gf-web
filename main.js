@@ -1,17 +1,23 @@
 // ===== Configuración =====
 // Enlace a la ficha de registro de clientes.
 const URL_REGISTRO = "https://pieroduenas-prog.github.io/gf-ficha-registro/";
-// Clave del borrador que usa la ficha (mismo dominio, así que los datos pasan sin ir en la URL).
-const CLAVE_BORRADOR = "gf_ficha_borrador";
 // ===========================
 
-// Formulario de inicio: valida y lleva a la ficha con estos datos ya llenados.
+document.querySelectorAll("[data-registro]").forEach((a) => {
+  a.href = URL_REGISTRO;
+  a.rel = "noopener";
+});
+
+// Formulario "Agenda una cita informativa": guarda el prospecto en Supabase (tabla prospectos).
 (() => {
-  const form = document.getElementById("registro");
+  const form = document.getElementById("cita");
   if (!form) return;
+  const ok = document.getElementById("cita-ok");
   const btn = form.querySelector("button[type=submit]");
-  const error = document.getElementById("registro-error");
+  const error = document.getElementById("cita-error");
   const campo = (n) => form.elements[n];
+  const cfg = window.GF_CONFIG || {};
+  const conectado = Boolean(cfg.supabaseUrl && cfg.supabaseAnonKey);
 
   const validar = () => {
     const tipo = campo("tipo_documento").value;
@@ -19,14 +25,16 @@ const CLAVE_BORRADOR = "gf_ficha_borrador";
     const cel = campo("celular").value.replace(/[\s-]/g, "");
     const mail = campo("email").value.trim();
     const errores = [];
+    if (campo("nombre").value.trim().length < 3) errores.push(["nombre", "Ingresa tus nombres y apellidos."]);
     if (tipo === "DNI" ? !/^\d{8}$/.test(num) : num.length < 6) errores.push(["numero_documento", tipo === "DNI" ? "El DNI tiene 8 dígitos." : "Revisa el número de documento."]);
     if (!/^\+?\d{9,15}$/.test(cel)) errores.push(["celular", "Ingresa un celular válido (9 dígitos)."]);
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) errores.push(["email", "Ingresa un correo válido."]);
     return errores;
   };
   const completo = () =>
-    ["numero_documento", "celular", "email"].every((n) => campo(n).value.trim()) &&
-    campo("acepta_terminos").checked && campo("acepta_registro").checked;
+    ["nombre", "numero_documento", "celular", "email"].every((n) => campo(n).value.trim()) &&
+    campo("acepta_terminos").checked && campo("acepta_contacto").checked;
+  const mostrarError = (msg) => { error.textContent = msg; error.hidden = false; };
 
   form.addEventListener("input", () => {
     btn.disabled = !completo();
@@ -35,28 +43,59 @@ const CLAVE_BORRADOR = "gf_ficha_borrador";
   });
   form.addEventListener("change", () => { btn.disabled = !completo(); });
 
-  form.addEventListener("submit", (e) => {
+  form.addEventListener("submit", async (e) => {
     e.preventDefault();
-    if (!completo()) return;
+    if (!completo() || btn.dataset.enviando) return;
     const errores = validar();
     if (errores.length) {
       errores.forEach(([n]) => campo(n).setAttribute("aria-invalid", "true"));
-      error.textContent = errores.map(([, m]) => m).join(" ");
-      error.hidden = false;
+      mostrarError(errores.map(([, m]) => m).join(" "));
       campo(errores[0][0]).focus();
       return;
     }
+    const prospecto = {
+      nombre: campo("nombre").value.trim(),
+      tipo_documento: campo("tipo_documento").value,
+      numero_documento: campo("numero_documento").value.trim(),
+      celular: campo("celular").value.trim(),
+      email: campo("email").value.trim(),
+      acepta_terminos: true,
+      acepta_contacto: true,
+      origen: "web",
+      estado: "nuevo",
+    };
+    if (!conectado) {
+      console.warn("[Global Funding] Supabase no está configurado en config.js: el prospecto no se guardó.", prospecto);
+      mostrarError("Por ahora no pudimos registrar tu solicitud. Inténtalo más tarde.");
+      return;
+    }
+    btn.dataset.enviando = "1";
+    btn.disabled = true;
+    const texto = btn.innerHTML;
+    btn.textContent = "Enviando…";
     try {
-      const previo = JSON.parse(localStorage.getItem(CLAVE_BORRADOR) || "null") || {};
-      localStorage.setItem(CLAVE_BORRADOR, JSON.stringify({
-        ...previo,
-        tipo_documento: campo("tipo_documento").value,
-        numero_documento: campo("numero_documento").value.trim(),
-        celular: campo("celular").value.trim(),
-        email: campo("email").value.trim(),
-      }));
-    } catch { /* sin almacenamiento: la ficha se abre vacía */ }
-    window.location.href = URL_REGISTRO;
+      const r = await fetch(`${cfg.supabaseUrl.replace(/\/$/, "")}/rest/v1/prospectos`, {
+        method: "POST",
+        headers: {
+          apikey: cfg.supabaseAnonKey,
+          Authorization: `Bearer ${cfg.supabaseAnonKey}`,
+          "Content-Type": "application/json",
+          Prefer: "return=minimal",
+        },
+        body: JSON.stringify(prospecto),
+      });
+      if (!r.ok) throw new Error(`HTTP ${r.status}`);
+      form.hidden = true;
+      ok.hidden = false;
+      ok.focus();
+    } catch (err) {
+      console.error("[Global Funding] No se pudo guardar el prospecto:", err);
+      mostrarError("No pudimos enviar tus datos. Revisa tu conexión e inténtalo de nuevo.");
+      btn.disabled = false;
+    } finally {
+      delete btn.dataset.enviando;
+      btn.innerHTML = texto;
+    }
   });
 })();
 

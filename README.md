@@ -6,9 +6,21 @@ Landing pública de Global Funding (gestora de inversiones: factoring y otras al
 HTML, CSS y JavaScript estáticos, sin paso de compilación. Se publica con
 GitHub Pages desde la rama `main` (carpeta raíz).
 
+## Formulario "Agenda una cita informativa"
+
+El formulario del inicio capta prospectos (no es la inscripción como cliente) y
+los guarda en la tabla `prospectos` de Supabase, en el mismo proyecto que la ficha.
+
+1. En Supabase → SQL Editor, ejecuta `supabase/prospectos.sql` (después del
+   `schema.sql` de gf-ficha-registro).
+2. Pega la Project URL y la clave `anon public` en `config.js`.
+3. Los prospectos se ven en Supabase → Table Editor → `prospectos`.
+
+Mientras `config.js` esté vacío, el formulario muestra un aviso y no guarda nada.
+
 ## Cómo editar
 
-- **Enlace a la ficha y WhatsApp:** al inicio de `main.js` (`URL_REGISTRO`, `WHATSAPP`).
+- **Enlace a la ficha:** al inicio de `main.js` (`URL_REGISTRO`).
 - **Datos pendientes:** todo lo que está entre [corchetes] en `index.html` aparece
   resaltado en amarillo en la web hasta que se reemplace (quita la clase `ph`).
 - **Colores y tipografía:** variables al inicio de `styles.css` (kit de marca: #0F2D48 → #34658E, #4D4B4B, Manrope).

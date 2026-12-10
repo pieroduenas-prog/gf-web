@@ -189,3 +189,8 @@ body.is-loading { overflow: hidden; }
 .lead-form__btn { width: 100%; gap: 8px; }
 .lead-form__btn:disabled { background: var(--fondo); color: var(--gris-medio); box-shadow: none; cursor: not-allowed; transform: none; }
 @media (max-width: 600px) { .lead-form { padding: 24px 20px; } .lead-form__row { grid-template-columns: 1fr; } }
+.hero__cta { margin-top: 28px; }
+.hero__cta + .hero__min { margin-top: 16px; display: block; width: fit-content; }
+.lead-form--ok { text-align: center; justify-items: center; padding: 48px 32px; }
+.lead-form[hidden] { display: none; }
+.lead-form__icon { width: 64px; height: 64px; border-radius: 50%; background: var(--grad); color: #fff; display: grid; place-items: center; font-size: 1.8rem; font-weight: 800; }
