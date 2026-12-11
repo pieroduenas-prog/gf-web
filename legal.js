@@ -1,5 +1,5 @@
 // Textos legales (borradores pendientes de revisión legal).
-// Términos y Privacidad: copia de src/legal.js del repo gf-ficha-registro. Si cambian allí, regenerar aquí.
+// Copia de src/legal.js del repo gf-ficha-registro (TERMINOS, PRIVACIDAD, DECLARACION). Si cambian allí, regenerar aquí.
 window.GF_LEGAL = {
  "terminos": {
   "titulo": "Términos y Condiciones de Uso",
@@ -163,6 +163,36 @@ window.GF_LEGAL = {
  "declaracion": {
   "titulo": "Declaración de conocimiento, interés en productos de Global Funding y autorizaciones para el registro digital",
   "actualizado": "Versión borrador · diciembre 2026",
-  "html": "<p>Al marcar la casilla de aceptación en el formulario de Global Funding, la persona que registra sus datos (en adelante, \"yo\" o \"el Prospecto\") declara lo siguiente ante GLOBAL FUNDING S.A.C., con RUC 20610854533 (en adelante, \"Global Funding\"):</p>\n\n    <ol class=\"legal__list\">\n      <li><strong>Supervisión.</strong> Conozco que GLOBAL FUNDING S.A.C. es una Sociedad Gestora de Fondos de Inversión exclusivamente privados, que no es una entidad licenciada ni supervisada por la Superintendencia del Mercado de Valores (SMV), y que los fondos que administra no son supervisados por la SMV y se colocan exclusivamente por oferta privada.</li>\n      <li><strong>Interés en recibir información.</strong> Manifiesto mi interés en solicitar y recibir información sobre las alternativas y productos de inversión que ofrece o comercializa Global Funding, y autorizo que me contacten por teléfono o correo electrónico para agendar una cita informativa.</li>\n      <li><strong>Uso exclusivo de la información.</strong> Conozco que la información que Global Funding me envíe está dirigida solo a mí. Me comprometo a no difundirla a terceros, bajo mi responsabilidad y sin perjuicio de las acciones legales que correspondan.</li>\n      <li><strong>Uso de mis datos para el registro.</strong> Autorizo que los datos no sensibles que registre en este formulario (nombre, documento de identidad, celular y correo) se usen para completar automáticamente mi Ficha de Registro de Cliente de Global Funding, con el fin de agilizar mi registro. Podré revisar y modificar esos datos al llenar la ficha.</li>\n    </ol>\n\n    <p>Asimismo, dejo constancia de que, al firmar mi Ficha de Registro de Cliente, confirmaré haber revisado y validado toda la información que contiene, independientemente de quién me haya asistido en su llenado, y expresaré mi conformidad con sus términos.</p>\n\n    <p>El tratamiento de mis datos personales se rige por la <a href=\"#privacidad\" data-legal=\"privacidad\">Política de Privacidad</a> de Global Funding y por la Ley N.°&nbsp;29733, Ley de Protección de Datos Personales.</p>"
+  "intro": "Al marcar la casilla de aceptación en el formulario de Global Funding, la persona que registra sus datos (en adelante, \"yo\" o \"el Prospecto\") declara lo siguiente ante GLOBAL FUNDING S.A.C., con RUC 20610854533 (en adelante, \"Global Funding\"):",
+  "secciones": [
+   [
+    "1. Supervisión",
+    [
+     "Conozco que GLOBAL FUNDING S.A.C. es una Sociedad Gestora de Fondos de Inversión exclusivamente privados, que no es una entidad licenciada ni supervisada por la Superintendencia del Mercado de Valores (SMV), y que los fondos que administra no son supervisados por la SMV y se colocan exclusivamente por oferta privada."
+    ]
+   ],
+   [
+    "2. Interés en recibir información",
+    [
+     "Manifiesto mi interés en solicitar y recibir información sobre las alternativas y productos de inversión que ofrece o comercializa Global Funding, y autorizo que me contacten por teléfono o correo electrónico para agendar una cita informativa."
+    ]
+   ],
+   [
+    "3. Uso exclusivo de la información",
+    [
+     "Conozco que la información que Global Funding me envíe está dirigida solo a mí. Me comprometo a no difundirla a terceros, bajo mi responsabilidad y sin perjuicio de las acciones legales que correspondan."
+    ]
+   ],
+   [
+    "4. Uso de mis datos para el registro",
+    [
+     "Autorizo que los datos no sensibles que registre en este formulario (nombre, documento de identidad, celular y correo) se usen para completar automáticamente mi Ficha de Registro de Cliente de Global Funding, con el fin de agilizar mi registro. Podré revisar y modificar esos datos al llenar la ficha."
+    ]
+   ]
+  ],
+  "cierre": [
+   "Asimismo, dejo constancia de que, al firmar mi Ficha de Registro de Cliente, confirmaré haber revisado y validado toda la información que contiene, independientemente de quién me haya asistido en su llenado, y expresaré mi conformidad con sus términos.",
+   "El tratamiento de mis datos personales se rige por la Política de Privacidad de Global Funding y por la Ley N.° 29733, Ley de Protección de Datos Personales."
+  ]
  }
 };
