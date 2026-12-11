@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=10">
+  <link rel="stylesheet" href="./styles.css?v=11">
 </head>
 <body class="is-loading">
 
@@ -24,7 +24,7 @@
 
 <header class="header" id="top">
   <div class="wrap header__in">
-    <a href="#top" class="header__logo" aria-label="Global Funding, inicio"><img src="./assets/logo-color.svg" alt="Global Funding" width="150" height="64"></a>
+    <a href="#top" class="header__logo" aria-label="Global Funding, inicio"><img src="./assets/logo-negativo.svg" alt="Global Funding" width="150" height="64"></a>
     <nav class="nav" id="nav" aria-label="Principal">
       <a href="#nosotros">Nosotros</a>
       <a href="#como-funciona">Cómo funciona</a>
@@ -40,7 +40,7 @@
 <main>
 
   <!-- HERO -->
-  <section class="hero">
+  <section class="hero hero--photo">
     <div class="wrap hero__in">
       <div class="hero__text">
         <p class="eyebrow">Gestora de fondos de inversión privados · Grupo Global</p>
@@ -122,9 +122,9 @@
   </section>
 
   <!-- BENEFICIOS -->
-  <section class="section section--alt">
+  <section class="section section--azul">
     <div class="wrap">
-      <p class="eyebrow center">Beneficios</p>
+      <p class="eyebrow eyebrow--light center">Beneficios</p>
       <h2 class="center">Para nuestros inversionistas</h2>
       <div class="cards">
         <article class="card">
@@ -153,17 +153,23 @@
 
   <!-- CÓMO FUNCIONA -->
   <section class="section" id="como-funciona">
-    <div class="wrap">
-      <p class="eyebrow center">Cómo funciona</p>
-      <h2 class="center">El proceso, en 3 pasos</h2>
-      <p class="center intro">Después de tu cita informativa, si decides invertir:</p>
-      <ol class="steps steps--3">
-        <li><span class="steps__n">1</span><div><h3>Registro</h3><p>Completa tu <a data-registro href="#">ficha de registro</a>, de forma digital o presencial.</p></div></li>
-        <li><span class="steps__n">2</span><div><h3>Firma</h3><p>Firma tu orden de compra, de forma digital o presencial.</p></div></li>
-        <li><span class="steps__n">3</span><div><h3>Depósito</h3><p>Transfiere a la cuenta del fondo y recibe la confirmación de tu inversión.</p></div></li>
-      </ol>
-      <p class="center steps__after">Al vencimiento, tú decides: retirar tu inversión o reinvertirla.</p>
-      <div class="center"><a class="btn btn--primary btn--lg" href="#cita">Agenda una cita informativa</a></div>
+    <div class="wrap proceso">
+      <div class="proceso__text">
+        <p class="eyebrow">Cómo funciona</p>
+        <h2>El proceso, en 3 pasos</h2>
+        <p class="intro">Después de tu cita informativa, si decides invertir:</p>
+        <ol class="steps steps--3 steps--v">
+          <li><span class="steps__n">1</span><div><h3>Registro</h3><p>Completa tu <a data-registro href="#">ficha de registro</a>, de forma digital o presencial.</p></div></li>
+          <li><span class="steps__n">2</span><div><h3>Firma</h3><p>Firma tu orden de compra, de forma digital o presencial.</p></div></li>
+          <li><span class="steps__n">3</span><div><h3>Depósito</h3><p>Transfiere a la cuenta del fondo y recibe la confirmación de tu inversión.</p></div></li>
+        </ol>
+        <p class="steps__after">Al vencimiento, tú decides: retirar tu inversión o reinvertirla.</p>
+        <a class="btn btn--primary btn--lg" href="#cita">Agenda una cita informativa</a>
+      </div>
+      <figure class="proceso__img">
+        <img src="./assets/img/reunion-960.jpg" alt="Sala de reuniones con vista a la ciudad de Lima" width="960" height="1280" loading="lazy">
+        <figcaption><strong>Atención personalizada</strong><span>Un asesor te acompaña en cada paso, en nuestra oficina de San Isidro o en línea.</span></figcaption>
+      </figure>
     </div>
   </section>
 
@@ -185,10 +191,14 @@
   </section>
 
   <!-- FAQ -->
-  <section class="section" id="preguntas">
-    <div class="wrap narrow">
-      <p class="eyebrow center">Preguntas frecuentes</p>
-      <h2 class="center">Resolvemos tus dudas</h2>
+  <section class="section section--tint" id="preguntas">
+    <div class="wrap faq-wrap">
+      <div class="faq-wrap__side">
+        <p class="eyebrow">Preguntas frecuentes</p>
+        <h2>Resolvemos tus dudas</h2>
+        <p>Si tienes otra consulta, escríbenos o agenda una cita informativa con un asesor.</p>
+        <a class="btn btn--primary" href="#cita">Agenda una cita</a>
+      </div>
       <div class="faq">
         <details><summary>¿Global Funding está supervisada por la SMV?</summary><p>No. Global Funding S.A.C. es una sociedad gestora de fondos de inversión exclusivamente privados. No es una entidad licenciada ni supervisada por la Superintendencia del Mercado de Valores (SMV), y los fondos que administra no son supervisados por la SMV y se colocan exclusivamente por oferta privada.</p></details>
         <details><summary>¿Qué es un fondo de inversión privado?</summary><p>Es un patrimonio autónomo administrado por una sociedad gestora, que invierte según las políticas del fondo y rinde cuentas a sus inversionistas. Nuestros fondos se ofrecen solo de forma privada.</p></details>
@@ -202,7 +212,7 @@
   </section>
 
   <!-- CONTACTO -->
-  <section class="cta" id="contacto">
+  <section class="cta cta--photo" id="contacto">
     <div class="wrap contact">
       <div>
         <p class="eyebrow eyebrow--light">Contacto</p>
@@ -240,7 +250,7 @@
 </footer>
 
 
-<script src="./config.js?v=10"></script>
-<script src="./main.js?v=10"></script>
+<script src="./config.js?v=11"></script>
+<script src="./main.js?v=11"></script>
 </body>
 </html>
