@@ -407,3 +407,18 @@ body:has(.modal[open]) { overflow: hidden; }
 .equipo__fund h3, .equipo__dir h3 { font-size: 1.25rem; }
 .equipo__dir ul { gap: 22px; }
 .equipo__dir p { font-size: .84rem; }
+/* v19: Comité de inversiones en Gestión del riesgo */
+.comite { margin-top: 56px; padding-top: 40px; border-top: 1px solid rgba(255,255,255,.16); }
+.comite h3 { color: #fff; font-size: 1.5rem; margin: 0 0 24px; }
+.comite__miembros { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.comite__miembros li { position: relative; background: #fff; color: var(--gris); border-radius: 16px; padding: 26px 22px 22px; display: flex; gap: 16px; align-items: flex-start; border: 2px solid transparent; }
+.comite__miembros li.is-ind { border-color: #9CC0E0; box-shadow: 0 0 0 4px rgba(156,192,224,.25); }
+.comite__tag { position: absolute; top: -12px; left: 18px; background: var(--azul-2); color: #fff; font-size: .7rem; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; padding: 4px 12px; border-radius: 999px; }
+.comite__miembros img { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: 0 0 84px; }
+.comite__miembros h4 { color: var(--azul); font-size: 1.05rem; margin: 0; }
+.comite__miembros b { display: block; color: var(--azul-2) !important; font-size: .86rem; margin: 2px 0 6px; }
+.comite__miembros p { margin: 0; font-size: .86rem; line-height: 1.45; }
+.comite__funciones { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.comite__funciones li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 16px 18px; font-size: .95rem; }
+.comite__funciones strong { color: #fff; }
+@media (max-width: 980px) { .comite__miembros, .comite__funciones { grid-template-columns: 1fr; } }
