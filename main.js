@@ -183,6 +183,6 @@ document.getElementById("year").textContent = new Date().getFullYear();
     e.preventDefault();
     document.getElementById('nav')?.classList.remove('is-open');
     window.scrollTo({ top: 0, behavior: 'smooth' });
-    history.replaceState(null, '', '#inicio');
+    history.replaceState(null, '', location.pathname + location.search);
   });
 })();
