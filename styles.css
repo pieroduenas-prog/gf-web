@@ -357,3 +357,16 @@ body.is-loading { overflow: hidden; }
 .section--azul .card .icon { margin: 0; }
 .section--azul .card h3 { margin: 0; line-height: 1.25; }
 .section--azul .card p { grid-column: 1 / -1; }
+/* v14: textos legales en pop-up */
+.modal { width: min(760px, calc(100vw - 32px)); max-height: min(86vh, 900px); padding: 0; border: 0; border-radius: 18px; box-shadow: 0 30px 80px rgba(0,0,0,.35); color: var(--gris); }
+.modal[open] { display: flex; flex-direction: column; }
+.modal::backdrop { background: rgba(10,32,52,.7); backdrop-filter: blur(2px); }
+.modal__head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 22px 26px 16px; background: var(--azul); color: #fff; }
+.modal__head h2 { color: #fff; font-size: 1.2rem; margin: 0; line-height: 1.3; }
+.modal__close { background: none; border: 0; color: #fff; font-size: 1.8rem; line-height: 1; cursor: pointer; padding: 0 4px; }
+.modal__body { overflow-y: auto; padding: 20px 26px; font-size: .95rem; }
+.modal__body h3 { font-size: 1rem; color: var(--azul); margin: 1.2em 0 .4em; }
+.modal__body p { margin: 0 0 .7em; text-align: justify; }
+.modal__body a { color: var(--azul-2); font-weight: 700; }
+.modal__foot { padding: 14px 26px 20px; border-top: 1px solid var(--linea); display: flex; justify-content: flex-end; }
+body:has(.modal[open]) { overflow: hidden; }

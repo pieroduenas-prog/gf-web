@@ -145,3 +145,27 @@ document.getElementById("year").textContent = new Date().getFullYear();
   else window.addEventListener("load", ocultar);
   setTimeout(ocultar, 5000);
 })();
+
+/* Textos legales en ventana emergente (pop-up) */
+(function () {
+  const dlg = document.getElementById('modal-legal');
+  const L = window.GF_LEGAL;
+  if (!dlg || !L) return;
+  const titulo = document.getElementById('modal-legal-titulo');
+  const body = document.getElementById('modal-legal-body');
+  const esc = (t) => String(t).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function abrir(clave) {
+    const d = L[clave]; if (!d) return;
+    titulo.textContent = d.titulo;
+    let html = `<p class="legal__meta">${esc(d.actualizado)}</p><p class="legal__draft">Borrador pendiente de revisión legal.</p>`;
+    html += d.html ? d.html : d.secciones.map(([t, ps]) => `<h3>${esc(t)}</h3>${ps.map((x) => `<p>${esc(x)}</p>`).join('')}`).join('');
+    body.innerHTML = html;
+    body.scrollTop = 0;
+    if (!dlg.open) dlg.showModal();
+  }
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('[data-legal]');
+    if (a) { e.preventDefault(); abrir(a.dataset.legal); return; }
+    if (e.target.closest('[data-cerrar]') || e.target === dlg) dlg.close();
+  });
+})();

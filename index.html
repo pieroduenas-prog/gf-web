@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=13">
+  <link rel="stylesheet" href="./styles.css?v=14">
 </head>
 <body class="is-loading">
 
@@ -81,11 +81,11 @@
         </div>
         <label class="check">
           <input type="checkbox" name="acepta_terminos" required>
-          <span>Acepto los <a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/terminos" target="_blank" rel="noopener">Términos y Condiciones</a> y la <a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/privacidad" target="_blank" rel="noopener">Política de Privacidad</a>.</span>
+          <span>Acepto los <a href="#terminos" data-legal="terminos">Términos y Condiciones</a> y la <a href="#privacidad" data-legal="privacidad">Política de Privacidad</a>.</span>
         </label>
         <label class="check">
           <input type="checkbox" name="acepta_declaracion" required>
-          <span>Acepto la <a href="./declaracion.html" target="_blank" rel="noopener">Declaración de conocimiento, interés en productos de Global Funding y autorizaciones para el registro digital</a>.</span>
+          <span>Acepto la <a href="#declaracion" data-legal="declaracion">Declaración de conocimiento, interés en productos de Global Funding y autorizaciones para el registro digital</a>.</span>
         </label>
         <p class="lead-form__error" id="cita-error" role="alert" hidden></p>
         <button type="submit" class="btn btn--primary btn--lg lead-form__btn" disabled>Agendar cita <span aria-hidden="true">→</span></button>
@@ -244,13 +244,23 @@
     <p><strong>Aviso importante.</strong> GLOBAL FUNDING S.A.C. es una Sociedad Gestora de Fondos de Inversión exclusivamente privados. No es una entidad licenciada ni supervisada por la Superintendencia del Mercado de Valores (SMV). Los fondos que administra no son supervisados por la SMV y se colocan exclusivamente por oferta privada.</p>
     <p>La información de este sitio es institucional y meramente informativa. No constituye oferta pública ni invitación a ofertar valores mobiliarios en los términos de la Ley del Mercado de Valores, ni una recomendación de inversión. La información sobre los fondos se entrega únicamente a quien la solicita de forma específica y está dirigida exclusivamente a esa persona. Toda inversión implica riesgos; el capital no está garantizado y los resultados pasados no garantizan resultados futuros.</p>
     <p>GLOBAL FUNDING S.A.C. · RUC 20610854533 · Calle Antequera 777, piso 6, San Isidro, Lima, Perú</p>
-    <p class="footer__links"><a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/privacidad" target="_blank" rel="noopener">Política de privacidad</a> · <a href="https://pieroduenas-prog.github.io/gf-ficha-registro/#/terminos" target="_blank" rel="noopener">Términos y condiciones</a> · <a href="./declaracion.html">Declaración de conocimiento</a> · <a href="#" class="ph">[Libro de reclamaciones]</a></p>
+    <p class="footer__links"><a href="#privacidad" data-legal="privacidad">Política de privacidad</a> · <a href="#terminos" data-legal="terminos">Términos y condiciones</a> · <a href="#declaracion" data-legal="declaracion">Declaración de conocimiento</a> · <a href="#" class="ph">[Libro de reclamaciones]</a></p>
     <p>© <span id="year">2026</span> Global Funding · Grupo Global</p>
   </div>
 </footer>
 
 
-<script src="./config.js?v=13"></script>
-<script src="./main.js?v=13"></script>
+<dialog class="modal" id="modal-legal" aria-labelledby="modal-legal-titulo">
+  <div class="modal__head">
+    <h2 id="modal-legal-titulo"></h2>
+    <button type="button" class="modal__close" data-cerrar aria-label="Cerrar">&times;</button>
+  </div>
+  <div class="modal__body legal" id="modal-legal-body"></div>
+  <div class="modal__foot"><button type="button" class="btn btn--primary" data-cerrar>Entendido</button></div>
+</dialog>
+
+<script src="./legal.js?v=14"></script>
+<script src="./config.js?v=14"></script>
+<script src="./main.js?v=14"></script>
 </body>
 </html>
