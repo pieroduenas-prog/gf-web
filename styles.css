@@ -486,3 +486,4 @@ body:has(.modal[open]) { overflow: hidden; }
 .hero__registro { margin-top: 28px; }
 .hero__registro { gap: 10px; display: inline-flex; align-items: center; }
 .divisor--grupo + .section { padding-top: 16px; }
+html { scroll-padding-top: 72px; }
