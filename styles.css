@@ -476,3 +476,10 @@ body:has(.modal[open]) { overflow: hidden; }
 .divisor { padding: 56px 0; }
 .divisor h2 { text-align: center; line-height: 1.1; }
 .divisor h2 small { display: block; color: var(--azul-2); font-size: .8rem; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 8px; }
+/* v27: símbolo junto a GLOBAL FUNDING */
+.titulo-logo { display: inline-flex; align-items: center; gap: .35em; }
+.titulo-logo img { height: 1.05em; width: auto; flex: none; }
+.divisor h2 .titulo-logo { display: flex; justify-content: center; }
+.divisor__in > span { flex: 1; }
+.divisor h2 .titulo-logo { height: auto; background: none; flex: none; }
+@media (max-width: 600px) { .divisor h2 { font-size: 1.6rem; } .divisor__in { gap: 12px; } }
