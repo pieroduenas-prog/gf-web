@@ -352,3 +352,8 @@ body.is-loading { overflow: hidden; }
 .eco__items li.is-main span { color: var(--azul); font-weight: 700; }
 .eco__items li img[src*="global-go"] { height: 46px; margin: 8px 0; }
 @media (max-width: 600px) { .eco__items { margin-top: 16px; } }
+/* v13: título al costado del ícono en Beneficios */
+.section--azul .card { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; row-gap: 14px; align-items: center; align-content: start; }
+.section--azul .card .icon { margin: 0; }
+.section--azul .card h3 { margin: 0; line-height: 1.25; }
+.section--azul .card p { grid-column: 1 / -1; }
