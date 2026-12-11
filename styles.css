@@ -483,3 +483,5 @@ body:has(.modal[open]) { overflow: hidden; }
 .divisor__in > span { flex: 1; }
 .divisor h2 .titulo-logo { height: auto; background: none; flex: none; }
 @media (max-width: 600px) { .divisor h2 { font-size: 1.6rem; } .divisor__in { gap: 12px; } }
+.hero__registro { margin-top: 28px; }
+.hero__registro { gap: 10px; display: inline-flex; align-items: center; }
