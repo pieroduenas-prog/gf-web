@@ -171,3 +171,18 @@ document.getElementById("year").textContent = new Date().getFullYear();
     if (e.target.closest('[data-cerrar]') || e.target === dlg) dlg.close();
   });
 })();
+
+/* El inicio ocupa exactamente la pantalla bajo el encabezado; los enlaces #inicio suben al tope */
+(function () {
+  const header = document.querySelector('.header');
+  const fijar = () => document.documentElement.style.setProperty('--hdr', (header ? header.offsetHeight : 73) + 'px');
+  fijar(); window.addEventListener('resize', fijar);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href="#inicio"]');
+    if (!a) return;
+    e.preventDefault();
+    document.getElementById('nav')?.classList.remove('is-open');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+    history.replaceState(null, '', '#inicio');
+  });
+})();

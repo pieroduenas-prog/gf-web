@@ -487,3 +487,5 @@ body:has(.modal[open]) { overflow: hidden; }
 .hero__registro { gap: 10px; display: inline-flex; align-items: center; }
 .divisor--grupo + .section { padding-top: 16px; }
 html { scroll-padding-top: 72px; }
+/* v32: inicio = pantalla completa exacta bajo el encabezado */
+.hero .hero__in { min-height: calc(100vh - var(--hdr, 73px)); min-height: calc(100dvh - var(--hdr, 73px)); }
