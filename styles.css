@@ -382,3 +382,28 @@ body:has(.modal[open]) { overflow: hidden; }
 @media (max-width: 420px) { .cifras li { padding: 18px; } }
 @media (max-width: 420px) { .cifras { gap: 10px; } .cifras strong { font-size: 1.3rem; } .cifras span { font-size: .85rem; } }
 .cifras li { align-content: start; }
+/* v18: Un equipo con trayectoria */
+#equipo h2 { margin-bottom: 32px; }
+.equipo__fund, .equipo__dir { border-radius: 20px; padding: 32px; display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; }
+.equipo__fund { background: var(--azul); color: #DCE6F0; margin-bottom: 20px; }
+.equipo__dir { background: #fff; border: 1px solid #D3DEEA; }
+.equipo__fund h3 { color: #fff; font-size: 1.6rem; margin: 0; }
+.equipo__dir h3 { color: var(--azul); font-size: 1.6rem; margin: 0; }
+.equipo__fund ul, .equipo__dir ul { list-style: none; margin: 0; padding: 0; display: grid; }
+.equipo__fund ul { grid-template-columns: 1fr 1fr; gap: 28px; }
+.equipo__fund li { display: flex; gap: 20px; align-items: center; }
+.equipo__fund img { width: 128px; height: 128px; border-radius: 50%; object-fit: cover; flex: 0 0 128px; border: 3px solid rgba(255,255,255,.85); }
+.equipo__fund h4 { color: #fff; font-size: 1.25rem; margin: 0; }
+.equipo__fund b { color: #9CC0E0; display: block; margin: 2px 0 6px; }
+.equipo__fund p { margin: 0; font-size: .95rem; }
+.equipo__dir ul { grid-template-columns: repeat(6, 1fr); gap: 18px; }
+.equipo__dir li { text-align: center; }
+.equipo__dir img { width: 104px; height: 104px; border-radius: 50%; object-fit: cover; margin: 0 auto 12px; display: block; }
+.equipo__dir h4 { color: var(--azul); font-size: .98rem; margin: 0 0 6px; }
+.equipo__dir p { margin: 0; font-size: .8rem; line-height: 1.4; color: var(--gris); }
+@media (max-width: 1100px) { .equipo__fund, .equipo__dir { grid-template-columns: 1fr; } .equipo__dir ul { grid-template-columns: repeat(3, 1fr); row-gap: 28px; } }
+@media (max-width: 700px) { .equipo__fund ul { grid-template-columns: 1fr; } .equipo__dir ul { grid-template-columns: repeat(2, 1fr); } .equipo__fund, .equipo__dir { padding: 24px 20px; } .equipo__fund img { width: 96px; height: 96px; flex-basis: 96px; } }
+.equipo__fund, .equipo__dir { grid-template-columns: 1fr; gap: 20px; }
+.equipo__fund h3, .equipo__dir h3 { font-size: 1.25rem; }
+.equipo__dir ul { gap: 22px; }
+.equipo__dir p { font-size: .84rem; }
