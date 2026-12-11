@@ -370,3 +370,5 @@ body.is-loading { overflow: hidden; }
 .modal__body a { color: var(--azul-2); font-weight: 700; }
 .modal__foot { padding: 14px 26px 20px; border-top: 1px solid var(--linea); display: flex; justify-content: flex-end; }
 body:has(.modal[open]) { overflow: hidden; }
+/* v16: fotos circulares en Beneficios */
+.section--azul .card__foto { grid-column: 1 / -1; justify-self: center; width: 148px; height: 148px; border-radius: 50%; object-fit: cover; border: 4px solid rgba(255,255,255,.9); box-shadow: 0 12px 30px rgba(0,0,0,.3); margin-bottom: 8px; }
