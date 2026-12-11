@@ -450,3 +450,14 @@ body:has(.modal[open]) { overflow: hidden; }
 .divisor__in span { flex: 1; height: 2px; background: linear-gradient(90deg, transparent, var(--azul-2)); }
 .divisor__in span:last-child { background: linear-gradient(90deg, var(--azul-2), transparent); }
 .divisor h2 { margin: 0; color: var(--azul); font-size: clamp(1.8rem, 3vw, 2.4rem); white-space: nowrap; }
+/* v24: hero vuelve a Lima; banner Global Funding con la Costa Verde */
+.hero--lima { background: linear-gradient(90deg, rgba(10,32,52,.94) 0%, rgba(15,45,72,.86) 45%, rgba(15,45,72,.55) 100%), url("./assets/img/lima-1752.jpg") center 55%/cover no-repeat, var(--azul); }
+@media (max-width: 980px) { .hero--lima { background: linear-gradient(180deg, rgba(10,32,52,.92), rgba(15,45,72,.88)), url("./assets/img/lima-960.jpg") center/cover no-repeat, var(--azul); } }
+.hero--lima h1 { font-size: clamp(2rem, 3.4vw, 2.9rem); }
+.divisor { padding: 40px 0; }
+.divisor__in p { margin: 0; color: var(--azul-2); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; font-size: .85rem; white-space: nowrap; }
+.gf-banner { color: #DCE6F0; padding: 120px 0; background: linear-gradient(90deg, rgba(10,32,52,.95) 0%, rgba(15,45,72,.8) 38%, rgba(15,45,72,.15) 75%), url("./assets/img/costa-1920.jpg") 70% center/cover no-repeat, var(--azul); }
+.gf-banner__text { max-width: 540px; }
+.gf-banner h2 { color: #fff; font-size: clamp(2.2rem, 4vw, 3.2rem); margin: 0 0 .5em; }
+.gf-banner p { font-size: 1.08rem; margin: 0 0 .8em; }
+@media (max-width: 980px) { .gf-banner { padding: 72px 0; background: linear-gradient(180deg, rgba(10,32,52,.9), rgba(15,45,72,.75)), url("./assets/img/costa-1000.jpg") 70% center/cover no-repeat, var(--azul); } }
