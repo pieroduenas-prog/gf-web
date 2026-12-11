@@ -422,3 +422,10 @@ body:has(.modal[open]) { overflow: hidden; }
 .comite__funciones li { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); border-radius: 12px; padding: 16px 18px; font-size: .95rem; }
 .comite__funciones strong { color: #fff; }
 @media (max-width: 980px) { .comite__miembros, .comite__funciones { grid-template-columns: 1fr; } }
+/* v20: funciones del comité como un solo bloque */
+.comite__fx { margin-top: 28px; background: rgba(10,32,52,.55); border: 1px solid rgba(255,255,255,.14); border-radius: 18px; padding: 24px 28px; display: grid; grid-template-columns: 230px 1fr; gap: 24px; align-items: center; }
+.comite__fx-t { margin: 0; color: #fff; font-weight: 800; font-size: 1.25rem; line-height: 1.3; }
+.comite__fx-t span { color: #9CC0E0; }
+.comite__fx .comite__funciones { margin: 0; gap: 0; }
+.comite__fx .comite__funciones li { background: none; border: 0; border-radius: 0; padding: 4px 22px; border-left: 1px solid rgba(255,255,255,.2); }
+@media (max-width: 980px) { .comite__fx { grid-template-columns: 1fr; } .comite__fx .comite__funciones li { border-left: 0; border-top: 1px solid rgba(255,255,255,.2); padding: 12px 0; } }
